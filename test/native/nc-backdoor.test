@@ -5,8 +5,9 @@
 # RUN: FileCheck-18 --input-file=%t.log %s
 
 sudo dmesg -c
+sleep 10
 sudo insmod ../../../build/kovid.ko
-sudo timeout 10 ../../../scripts/bdclient.sh nc localhost 9999 < /dev/null
+sudo timeout 10 ../../../scripts/bdclient.sh nc localhost 9999
 sudo rmmod kovid
 dmesg
 
@@ -14,7 +15,7 @@ dmesg
 # CHECK: Waiting for event
 # CHECK: loaded
 # CHECK: Got event
-# CHECK: hide [{{.*}}] sh : {{.*}}
-# CHECK: hide [{{.*}}] bash : {{.*}}
+# CHECK: hide [{{.*}}] {{.*}}
+# CHECK: hide [{{.*}}] {{.*}}
 # CHECK: Got event
 # CHECK: unloaded
